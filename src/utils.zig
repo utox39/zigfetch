@@ -116,14 +116,13 @@ test "getLongestAsciiArtRowLen" {
 }
 
 pub fn readFile(gpa: std.mem.Allocator, io: std.Io, file: std.Io.File, size: usize) ![]const u8 {
-    var file_buf = try gpa.alloc(u8, size);
-    defer gpa.free(file_buf);
+    const file_buf = try gpa.alloc(u8, size);
+    errdefer gpa.free(file_buf);
 
     const read = try file.readPositionalAll(io, file_buf, 0);
+    if (read != size) return error.ShortRead;
 
-    const data = file_buf[0..read];
-
-    return gpa.dupe(u8, data);
+    return file_buf;
 }
 
 pub fn countEntries(io: std.Io, dir_path: []const u8) !usize {
