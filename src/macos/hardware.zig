@@ -49,7 +49,7 @@ pub fn getCpuInfo(gpa: std.mem.Allocator) !CpuInfo {
         return error.FailedToGetCpuNameSize;
     }
 
-    const cpu_name: []u8 = try gpa.alloc(u8, size - 1);
+    const cpu_name: []u8 = try gpa.alloc(u8, size);
     errdefer gpa.free(cpu_name);
 
     // Second call to sysctlbyname to get the CPU name
